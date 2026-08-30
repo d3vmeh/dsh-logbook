@@ -1,4 +1,4 @@
-# Bundle layer for dsh-logs. Configure from your profile patch with an
+# Bundle layer for dsh-logbook. Configure from your profile patch with an
 # override row:
 #
 # - id: logs
@@ -8,5 +8,5 @@
 #         default: warn
 - insert:
     - id: logs
-      name: dsh-logs
+      name: dsh-logbook
       config: {}

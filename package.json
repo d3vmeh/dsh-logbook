@@ -1,5 +1,5 @@
 {
-  "name": "dsh-logs",
+  "name": "dsh-logbook",
   "version": "0.1.0",
   "description": "DeepSeek Harness plugin: /logs command and a stderr log exporter, so ctx.logger output is actually visible",
   "type": "module",
@@ -7,7 +7,7 @@
   "files": ["src", "cordis.patch.yml", "README.md", "LICENSE"],
   "license": "MIT",
   "author": "d3vmeh",
-  "repository": { "type": "git", "url": "git+https://github.com/d3vmeh/dsh-logs.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/d3vmeh/dsh-logbook.git" },
   "keywords": ["dsh-plugin", "deepseek-harness", "logging"],
   "engines": { "node": ">=22" },
   "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
