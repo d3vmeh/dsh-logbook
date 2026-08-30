@@ -233,3 +233,14 @@ describe('review fixes', () => {
     expect(process.stderr.listenerCount('error')).toBe(before)
   })
 })
+
+describe('buffer seeding through a per-plugin Logger instance', () => {
+  it('reads the service buffer when ctx.logger has none of its own', async () => {
+    const f = fakeCtx()
+    f.ctx.logger = { service: { buffer: [msg(1, 'info')] }, exporter: (e) => { f.state.exporter = e } }
+    apply(f.ctx, {}, { write: () => {} })
+    const text = (await f.commands[0].handler({ rawInput: '--level debug' })).text
+    expect(text).toContain('m1')
+    expect(text).toContain('buffer seeded 1')
+  })
+})

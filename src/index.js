@@ -78,7 +78,9 @@ export function apply(ctx, config = {}, internals = {}) {
   // contain error and info, because the buffer exporter drops warn and debug
   // (cordis level trap, see the README).
   try {
-    const buffer = ctx.logger.buffer
+    // Inside a plugin fiber ctx.logger is a per-plugin Logger instance; the
+    // service (which owns the buffer) is reachable as .service. Try both.
+    const buffer = ctx.logger.buffer ?? ctx.logger.service?.buffer
     if (Array.isArray(buffer)) {
       for (const m of [...buffer].sort((a, b) => a.sn - b.sn)) push(m)
       seeded = buffer.length
