@@ -1,0 +1,12 @@
+# Bundle layer for dsh-logs. Configure from your profile patch with an
+# override row:
+#
+# - id: logs
+#   config:
+#     stderr:
+#       types:
+#         default: warn
+- insert:
+    - id: logs
+      name: dsh-logs
+      config: {}
