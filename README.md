@@ -4,7 +4,7 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin tha
 
 ## The problem it fixes
 
-Every dsh plugin logs through `ctx.logger`, but no shipped profile mounts a log sink. The only default destination is a 1000-record in-memory buffer, and that buffer has a surprise: it silently drops `warn` and `debug` records. Cordis orders its levels error=0, info=1, warn=2, debug=3, and the buffer exporter falls back to each logger's default level of 1, so warnings never make it in. A plugin can warn about a real problem and there is no way to see it, live or after the fact (discussions #2905, #1241, #4994).
+Every dsh plugin logs through `ctx.logger`, but no shipped profile mounts a log sink. The only default destination is a 1000-record in-memory buffer, and that buffer has a surprise: it silently drops `warn` and `debug` records. Cordis orders its levels error=0, info=1, warn=2, debug=3, and the buffer exporter falls back to each logger's default level of 1, so warnings never make it in. A plugin can warn about a real problem and there is no way to see it, live or after the fact (discussions #2905, #1241, #4994). dsh 0.2.2 ships cordis 4.1.0, which moves warn to 1 and info to 2, so the buffer now keeps warnings. It still drops `debug`, and there is still no log sink you can read.
 
 dsh-logbook registers one full-capture exporter (it asks cordis for everything, then filters itself) and gives you two views:
 
@@ -45,7 +45,7 @@ That is enough. To tune it, add to your profile's `cordis.patch.yml`:
         hmr: off          # silence one logger entirely
 ```
 
-A value means "this type and anything more severe", in the order error, warn, info, debug. This deliberately differs from cordis's numeric levels, where info sits below warn and "warnings and errors only" cannot be expressed.
+A value means "this type and anything more severe", in the order error, warn, info, debug. This deliberately differs from cordis's numeric levels, which changed order in cordis 4.1.0 (dsh 0.2.2). Before that, info sat below warn and "warnings and errors only" could not be expressed. The same config works on both.
 
 ## What you should know
 
